@@ -1,0 +1,12 @@
+{
+  "name": "pytools",
+  "description": "Create and check Python projects with Claude Code, using python-clean-architecture for the architecture guidance.",
+  "version": "0.1.0",
+  "author": {
+    "name": "dknopp"
+  },
+  "keywords": ["python", "clean-architecture"],
+  "dependencies": [
+    { "name": "python-clean-architecture", "marketplace": "python-clean-architecture" }
+  ]
+}

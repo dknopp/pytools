@@ -1,0 +1,53 @@
+{
+  "description": "pytools workflow: workflow context at session start, plan gate before .py edits, fast checks after .py edits, deep-review trigger when Claude stops.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh\" --no-uv \"${CLAUDE_PLUGIN_ROOT}/scripts/main.py\" hook session-start",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh\" --no-uv \"${CLAUDE_PLUGIN_ROOT}/scripts/main.py\" hook pre-edit",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh\" --no-uv \"${CLAUDE_PLUGIN_ROOT}/scripts/main.py\" hook post-edit",
+            "timeout": 60,
+            "statusMessage": "pytools: fast check"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/run-python.sh\" --no-uv \"${CLAUDE_PLUGIN_ROOT}/scripts/main.py\" hook stop",
+            "timeout": 120,
+            "statusMessage": "pytools: checking changes"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+# {{ project_name }}
+
+{{ description }}
+
+## Setup
+
+After cloning:
+
+```
+uv sync
+uv run pre-commit install
+```
+
+`pre-commit install` adds a git hook that runs `ruff format --check`, `ruff check`, `pylint` and `pytest` before every commit.
+
+## Test and lint
+
+```
+uv run pytest
+uv run ruff check
+uv run ruff format --check
+uv run pylint .
+uv run pre-commit run --all-files
+```

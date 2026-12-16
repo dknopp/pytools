@@ -1,0 +1,15 @@
+{
+  "name": "pytools",
+  "description": "Claude Code plugins for Python projects.",
+  "owner": {
+    "name": "dknopp"
+  },
+  "allowCrossMarketplaceDependenciesOn": ["python-clean-architecture"],
+  "plugins": [
+    {
+      "name": "pytools",
+      "source": "./",
+      "description": "Create and check Python projects with Claude Code, using python-clean-architecture for the architecture guidance."
+    }
+  ]
+}
