@@ -1,0 +1,2 @@
+# Shell scripts must keep LF line endings: bash fails on CRLF, and run-python.sh runs every command and hook
+*.sh text eol=lf
