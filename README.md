@@ -81,11 +81,22 @@ pyproject.toml                   development config (Claude Code does not read i
 
 ```
 claude plugin marketplace add MKToronto/python-clean-architecture
-claude plugin marketplace add C:/Users/dankn/projects/pytools
+claude plugin marketplace add dknopp/pytools
 claude plugin install pytools@pytools
 ```
 
-For quick testing without installing: `claude --plugin-dir C:/Users/dankn/projects/pytools` (the dependency must then be installed separately).
+The repository is private: the marketplace add only works where git can sign in to its GitHub account (for example after `gh auth login`). Installing pytools also installs python-clean-architecture, which it depends on.
+
+Needs [uv](https://docs.astral.sh/uv/) and git.
+
+For local development, load a checkout without installing it:
+
+```
+git clone https://github.com/dknopp/pytools.git
+claude --plugin-dir ./pytools
+```
+
+With `--plugin-dir`, the python-clean-architecture plugin must be installed separately.
 
 ## Developing pytools
 
