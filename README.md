@@ -85,7 +85,7 @@ claude plugin marketplace add dknopp/pytools
 claude plugin install pytools@pytools
 ```
 
-The repository is private: the marketplace add only works where git can sign in to its GitHub account (for example after `gh auth login`). Installing pytools also installs python-clean-architecture, which it depends on.
+Installing pytools also installs python-clean-architecture, which it depends on.
 
 Needs [uv](https://docs.astral.sh/uv/) and git.
 
@@ -113,3 +113,7 @@ uv run pre-commit run --all-files
 ```
 
 The scripts' runtime dependencies are listed twice: in `pyproject.toml` for development, and in the script header of `scripts/main.py`, which `run-python.sh` uses when the plugin runs. Keep them in step.
+
+## License
+
+MIT: see [LICENSE](LICENSE).

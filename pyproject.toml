@@ -6,10 +6,19 @@ name = "pytools"
 version = "0.1.0"
 description = "Claude Code plugin that steers Python projects through plan, check, code and review."
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dan Knopp" }]
+keywords = ["claude-code", "claude-code-plugin", "python", "clean-architecture"]
 dependencies = [
     "jinja2>=3.1",
     "tomlkit>=0.13",
 ]
+
+[project.urls]
+Homepage = "https://github.com/dknopp/pytools"
+Repository = "https://github.com/dknopp/pytools"
+Issues = "https://github.com/dknopp/pytools/issues"
 
 [tool.ruff]
 line-length = 120

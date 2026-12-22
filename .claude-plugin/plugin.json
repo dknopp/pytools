@@ -5,6 +5,9 @@
   "author": {
     "name": "dknopp"
   },
+  "homepage": "https://github.com/dknopp/pytools",
+  "repository": "https://github.com/dknopp/pytools",
+  "license": "MIT",
   "keywords": ["python", "clean-architecture"],
   "dependencies": [
     { "name": "python-clean-architecture", "marketplace": "python-clean-architecture" }
